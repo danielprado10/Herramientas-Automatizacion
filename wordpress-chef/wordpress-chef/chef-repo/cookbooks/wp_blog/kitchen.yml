@@ -1,0 +1,37 @@
+driver:
+  name: vagrant
+  customize:
+    memory: 2048
+    cpus: 2
+  vagrantfiles:
+    - test/vagrant_insert_key_false.rb
+
+transport:
+  name: ssh
+  max_wait_until_ready: 600
+  connection_retries: 10
+  connection_timeout: 30
+  ssh_timeout: 600
+  keepalive: true
+  keepalive_interval: 60
+
+provisioner:
+  name: chef_zero
+
+verifier:
+  name: inspec
+
+platforms:
+  - name: ubuntu-20.04
+    driver:
+      box: bento/ubuntu-20.04
+  - name: rockylinux-8
+    driver:
+      box: bento/rockylinux-8
+
+suites:
+  - name: default
+    verifier:
+      inspec_tests:
+        - test/integration/default
+    attributes: {}
