@@ -1,0 +1,6 @@
+# Estado local de ejecucion (no forma parte del entregable)
+.vagrant/
+**/.vagrant/
+.kitchen/
+**/.kitchen/
+**/.kitchen.local.yml

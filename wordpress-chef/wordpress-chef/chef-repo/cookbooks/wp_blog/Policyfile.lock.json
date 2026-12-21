@@ -1,0 +1,42 @@
+{
+  "revision_id": "792a18debb889b66a601e6fce305abb78c701aeef40420f1303f842de53e96bf",
+  "name": "wp_blog",
+  "run_list": [
+    "recipe[wp_blog::default]"
+  ],
+  "included_policy_locks": [
+
+  ],
+  "cookbook_locks": {
+    "wp_blog": {
+      "version": "0.1.0",
+      "identifier": "38c988d92d07ab2558578339a97a65dd42b9e7b8",
+      "dotted_decimal_identifier": "15984188292138923.10511707025287546.112000981657528",
+      "source": ".",
+      "cache_key": null,
+      "scm_info": null,
+      "source_options": {
+        "path": "."
+      }
+    }
+  },
+  "default_attributes": {
+
+  },
+  "override_attributes": {
+
+  },
+  "solution_dependencies": {
+    "Policyfile": [
+      [
+        "wp_blog",
+        ">= 0.0.0"
+      ]
+    ],
+    "dependencies": {
+      "wp_blog (0.1.0)": [
+
+      ]
+    }
+  }
+}
