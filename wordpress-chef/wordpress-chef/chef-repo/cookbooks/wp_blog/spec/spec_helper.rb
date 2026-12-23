@@ -1,4 +1,4 @@
-﻿require 'chefspec'
+require 'chefspec'
 require 'chefspec/policyfile'
 
 RSpec.configure do |config|

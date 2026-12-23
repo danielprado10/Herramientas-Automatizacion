@@ -1,4 +1,4 @@
-﻿require_relative "../../spec_helper"
+require_relative "../../spec_helper"
 
 describe "wp_blog::default" do
   before do

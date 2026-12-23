@@ -1,5 +1,5 @@
 {
-  "revision_id": "792a18debb889b66a601e6fce305abb78c701aeef40420f1303f842de53e96bf",
+  "revision_id": "d956bcb2922c5bd9708579fef03199afc0db9d1837cb45084631d174677979fe",
   "name": "wp_blog",
   "run_list": [
     "recipe[wp_blog::default]"
@@ -10,11 +10,22 @@
   "cookbook_locks": {
     "wp_blog": {
       "version": "0.1.0",
-      "identifier": "38c988d92d07ab2558578339a97a65dd42b9e7b8",
-      "dotted_decimal_identifier": "15984188292138923.10511707025287546.112000981657528",
+      "identifier": "d66fb4c7af6846408445caa93e9d6e76c4aff754",
+      "dotted_decimal_identifier": "60358467251038278.18159833797181085.121456385062740",
       "source": ".",
       "cache_key": null,
-      "scm_info": null,
+      "scm_info": {
+        "scm": "git",
+        "remote": "https://github.com/danielprado10/Herramientas-Automatizacion.git",
+        "revision": "212a2a3ba9504915f527d7b9cd68117698c1b1e8",
+        "working_tree_clean": false,
+        "published": true,
+        "synchronized_remote_branches": [
+          "origin/HEAD -> origin/main",
+          "origin/main",
+          "origin/mejoras-multiplataforma-y-tests"
+        ]
+      },
       "source_options": {
         "path": "."
       }
