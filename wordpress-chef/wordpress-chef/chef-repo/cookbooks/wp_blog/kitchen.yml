@@ -17,6 +17,12 @@ transport:
 
 provisioner:
   name: chef_zero
+  chef_omnibus_url: https://omnitruck.cinc.sh/install.sh
+  chef_client_path: /opt/cinc/bin/cinc-client
+  chef_solo_path: /opt/cinc/bin/cinc-solo
+
+
+
 
 verifier:
   name: inspec

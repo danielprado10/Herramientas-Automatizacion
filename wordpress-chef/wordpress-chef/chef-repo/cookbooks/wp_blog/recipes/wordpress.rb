@@ -2,9 +2,10 @@
 
 include_recipe 'wp_blog::platform'
 
-web_service = node.run_state['web_service']
-web_user    = node.run_state['web_user']
-docroot     = node.run_state['docroot']
+web_service = node.run_state['web_service'] || (platform_family?('rhel') ? 'httpd' : 'apache2')
+web_user    = node.run_state['web_user']    || (platform_family?('rhel') ? 'apache' : 'www-data')
+docroot     = node.run_state['docroot']     || '/var/www/html'
+
 
 db_name = 'wordpress'
 db_user = 'wp_user'

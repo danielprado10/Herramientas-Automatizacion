@@ -2,8 +2,9 @@
 
 include_recipe 'wp_blog::platform'
 
-db_pkg     = node.run_state['db_pkg']
-db_service = node.run_state['db_service']
+db_pkg     = node.run_state['db_pkg']     || (platform_family?('rhel') ? 'mariadb-server' : 'mysql-server')
+db_service = node.run_state['db_service'] || (platform_family?('rhel') ? 'mariadb' : 'mysql')
+
 
 db_name = 'wordpress'
 db_user = 'wp_user'
