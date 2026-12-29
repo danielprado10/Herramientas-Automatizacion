@@ -41,12 +41,10 @@ end
 
 package php_pkgs do
   action :install
-  flush_cache [:before]
 end
 
 package 'php-json' do
   action :install
-  flush_cache [:before]
   only_if { platform_family?('rhel') }
 end
 

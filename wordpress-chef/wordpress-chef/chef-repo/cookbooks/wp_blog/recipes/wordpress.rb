@@ -83,3 +83,8 @@ bash 'wp_core_install' do
   EOH
   not_if "/usr/local/bin/wp core is-installed --path=#{docroot} --allow-root"
 end
+# Eliminar la pagina de prueba para que Apache sirva WordPress (index.php)
+file "#{docroot}/index.html" do
+  action :delete
+  only_if { ::File.exist?("#{docroot}/wp-settings.php") }
+end

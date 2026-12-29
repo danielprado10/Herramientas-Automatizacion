@@ -5,11 +5,33 @@ Vagrant.configure("2") do |config|
   config.vm.provider "virtualbox" do |vb|
     vb.memory = "2048"
     vb.cpus = 2
+    vb.customize ["modifyvm", :id, "--natdnshostresolver1", "on"]
+    vb.customize ["modifyvm", :id, "--natdnsproxy1", "on"]
   end
 
-  config.vm.provision :chef_solo do |chef|
-    chef.cookbooks_path = "chef-repo/cookbooks"
-    chef.add_recipe "wp_blog::default"
-    chef.arguments = "--chef-license accept"
-  end
+  # Copiar el paquete CINC desde el host (ya descargado en .kitchen/cache)
+  config.vm.provision "file",
+    source: "C:/Users/Usuario/.kitchen/cache/cinc_19.2.12-1_amd64.deb",
+    destination: "/tmp/cinc.deb"
+
+  # Instalar CINC desde el .deb local (sin descargar nada)
+  config.vm.provision "shell", inline: <<-SHELL
+    if [ ! -x /opt/cinc/bin/cinc-client ]; then
+      sudo dpkg -i /tmp/cinc.deb || sudo apt-get install -f -y
+    fi
+  SHELL
+
+  # Ejecutar la receta con cinc-client en modo local
+  config.vm.provision "shell", inline: <<-SHELL
+    cat > /tmp/solo.rb <<'EOF'
+cookbook_path "/vagrant/chef-repo/cookbooks"
+EOF
+    cat > /tmp/dna.json <<'EOF'
+{ "run_list": ["recipe[wp_blog::default]"] }
+EOF
+    sudo /opt/cinc/bin/cinc-client --local-mode \
+      --config /tmp/solo.rb \
+      --json-attributes /tmp/dna.json \
+      --chef-license accept
+  SHELL
 end
